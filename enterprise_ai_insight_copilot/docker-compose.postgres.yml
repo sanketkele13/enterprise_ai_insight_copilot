@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: enterprise-ai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: enterprise_ai
+      POSTGRES_USER: copilot
+      POSTGRES_PASSWORD: copilot_dev_password
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - enterprise_ai_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U copilot -d enterprise_ai"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  enterprise_ai_postgres_data:

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.streamlit/secrets.toml
+.pytest_cache/
+.DS_Store
+# Local vector database created by the RAG feature
+storage/
+storage/*.db
+storage/*.db-shm
+storage/*.db-wal
