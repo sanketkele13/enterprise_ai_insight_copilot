@@ -1,0 +1,6 @@
+# Full local development requirements, including Ollama-backed RAG and the agent.
+-r requirements.txt
+requests>=2.32,<3
+google-genai>=1.0,<4
+chromadb>=0.5.23,<2
+PyMuPDF>=1.24,<2
